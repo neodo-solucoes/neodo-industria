@@ -2,127 +2,36 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const ASSETS='https://neodo.com.br/assets/';
-const BRAND={
-  logo:ASSETS+'logo-B4KfqWc_.svg',
-  logoLight:ASSETS+'logo-negativo-C6TD3NBj.svg',
-  phone:'5585987053309',
-  email:'atendimentoneodo@gmail.com',
-  hero:ASSETS+'capa-industria-D2WU3ubV.jpg',
-  feature:ASSETS+'ind-linha-B23NGZl6.jpg',
-};
+const A=import.meta.env.BASE_URL+'assets/';
+const phone='5585987053309';
+const email='atendimentoneodo@gmail.com';
 const services=[
- {number:'01',icon:'arm',title:'Automação industrial',text:'Projetos de controle e automação para modernizar processos, máquinas e linhas de produção.',items:['Programação de CLPs e IHMs','Sistemas supervisórios e SCADA','Projeto e montagem de painéis de automação','Integração de sensores, máquinas e equipamentos','Controle e otimização de processos','Rastreabilidade e monitoramento da produção']},
- {number:'02',icon:'gear',title:'Retrofit de equipamentos',text:'Modernização de máquinas e sistemas para ampliar desempenho, segurança e vida útil.',items:['Levantamento técnico de máquinas e instalações','Atualização de comandos e sistemas de controle','Substituição e integração de componentes','Adequação de sistemas de acionamento','Modernização de painéis elétricos','Testes funcionais e comissionamento']},
- {number:'03',icon:'radio',title:'IoT e monitoramento',text:'Conectividade de equipamentos, coleta de dados e acompanhamento contínuo da operação.',items:['Conectividade industrial e IIoT','Aquisição e gerenciamento de dados','Monitoramento remoto de equipamentos','Sensores e medição de grandezas','Alarmes e notificações operacionais','Integração com plataformas de dados']},
- {number:'04',icon:'shield',title:'Segurança e adequação às NRs',text:'Avaliação técnica, documentação e adequação de instalações, máquinas e atividades.',items:['Laudos técnicos de instalações e equipamentos','Adequação à NR-10: prontuário, diagramas e sinalização','Avaliação e adequação de máquinas à NR-12','Avaliação de atividades em altura à NR-35','Auditorias internas de segurança do trabalho','Treinamentos e capacitação profissional']},
- {number:'05',icon:'chart',title:'Dashboards e dados',text:'Transforme dados operacionais em indicadores para acompanhar desempenho e orientar decisões.',items:['Coleta e tratamento de dados operacionais','Dashboards de produção e eficiência','Indicadores de OEE e disponibilidade','Visualização de dados em tempo real','Integração de fontes de dados','Apoio à análise de desempenho da planta']},
- {number:'06',icon:'layers',title:'Integração de sistemas',text:'Conecte máquinas, sistemas de controle e plataformas de gestão em um fluxo de informações unificado.',items:['Integração entre CLPs, IHMs e SCADA','Conexão com sistemas MES e ERP','Comunicação entre máquinas e equipamentos','Integração de dados de diferentes fontes','Desenvolvimento de interfaces e aplicações','Organização do fluxo de informações da operação']},
-];
-const applications=[
- {title:'Linha de produção inteligente',text:'Automação integrada, controle de processo e ajustes em tempo real para melhorar produtividade e qualidade.',image:ASSETS+'ind-linha-B23NGZl6.jpg'},
- {title:'Monitoramento de ativos',text:'Acompanhamento da condição de máquinas, com dados de desempenho, alarmes e histórico operacional.',image:ASSETS+'ind-ativos-DPnxJqSv.jpg'},
- {title:'Análise operacional em tempo real',text:'Indicadores de produção, eficiência e desempenho para uma visão mais completa da planta.',image:ASSETS+'ind-analise-BjU30y--.jpg'},
-];
-const benefits=[
- {icon:'chart',title:'Eficiência',text:'Mais produtividade, menos paradas e melhor aproveitamento dos recursos.'},
- {icon:'shield',title:'Segurança',text:'Operações mais seguras, confiáveis e alinhadas às normas aplicáveis.'},
- {icon:'box',title:'Rastreabilidade',text:'Registro e histórico de dados para acompanhar o processo produtivo.'},
- {icon:'brain',title:'Inteligência operacional',text:'Dados organizados para apoiar decisões técnicas e gerenciais.'},
+ {n:'01',icon:'robot',title:'Automação industrial',intro:'Controle de máquinas e processos com arquitetura adequada à operação.',items:['Programação de CLPs e IHMs','Sistemas supervisórios e SCADA','Painéis de comando e automação','Sensores, acionamentos e instrumentação']},
+ {n:'02',icon:'gear',title:'Retrofit e modernização',intro:'Atualização de equipamentos e instalações sem perder de vista a realidade da planta.',items:['Levantamento de máquinas e sistemas existentes','Modernização de comandos e acionamentos','Atualização de painéis elétricos','Testes funcionais e comissionamento']},
+ {n:'03',icon:'signal',title:'IIoT e monitoramento',intro:'Conectividade para acompanhar ativos, variáveis e condições de operação.',items:['Sensores e aquisição de dados','Monitoramento remoto de equipamentos','Alarmes e eventos operacionais','Integração com plataformas de dados']},
+ {n:'04',icon:'shield',title:'Segurança e adequação',intro:'Engenharia e documentação para apoiar a segurança de instalações e atividades.',items:['Avaliação técnica de instalações elétricas','Documentação e adequação à NR-10','Avaliação de máquinas conforme NR-12','Orientações e capacitação relacionadas à NR-35']},
+ {n:'05',icon:'chart',title:'Dados e indicadores',intro:'Informações operacionais organizadas para apoiar decisões técnicas e gerenciais.',items:['Dashboards de produção e eficiência','Indicadores de disponibilidade e OEE','Histórico de dados e rastreabilidade','Integração de fontes de informação']},
+ {n:'06',icon:'network',title:'Integração de sistemas',intro:'Máquinas, sistemas de controle e gestão trabalhando de forma conectada.',items:['Integração entre CLPs, IHMs e SCADA','Conexão com sistemas MES e ERP','Comunicação entre equipamentos','Aplicações e interfaces sob medida']}
 ];
 const faqs=[
- ['A NEODO trabalha com máquinas que já estão em operação?','Sim. O diagnóstico considera os equipamentos existentes, o sistema de controle, a infraestrutura e os objetivos de modernização. A viabilidade e o escopo são definidos após a avaliação técnica.'],
- ['É possível integrar máquinas antigas a sistemas novos?','Em muitos casos, sim. A possibilidade depende dos controladores, interfaces de comunicação, sensores e condições dos equipamentos. Essa compatibilidade é avaliada no levantamento técnico.'],
- ['A NEODO realiza adequação às NR-10 e NR-12?','A NEODO atua com avaliação técnica, documentação e soluções de adequação relacionadas às normas, conforme o escopo e as condições identificadas em cada instalação ou máquina.'],
- ['É possível acompanhar a produção por dashboards?','Sim. Os indicadores e painéis são definidos conforme os dados disponíveis, os equipamentos e as necessidades de acompanhamento da operação.'],
+ ['É possível modernizar uma máquina antiga?','A viabilidade depende dos componentes, dos sistemas de controle e das condições do equipamento. O primeiro passo é um levantamento técnico para definir o escopo.'],
+ ['A NEODO trabalha com CLPs e IHMs de diferentes fabricantes?','A arquitetura e a compatibilidade são avaliadas conforme os equipamentos existentes, os protocolos de comunicação e os requisitos do projeto.'],
+ ['É possível acompanhar indicadores de produção?','Sim. Os indicadores são definidos de acordo com os dados disponíveis e com as necessidades de acompanhamento da operação.'],
+ ['A adequação às normas é feita em qualquer instalação?','O escopo depende de avaliação técnica, das características da instalação ou máquina e dos requisitos normativos aplicáveis.']
 ];
-function Icon({name,size=27}){
- const p={
-  arm:<><path d="M3 21h10M8 21v-3M8 18l3-7M11 11l6-4M17 7l3 3M17 7l1-3"/><circle cx="8" cy="18" r="1.6"/><circle cx="11" cy="11" r="1.6"/><circle cx="17" cy="7" r="1.6"/></>,
-  gear:<><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/></>,
-  radio:<><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></>,
-  shield:<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,
-  chart:<><path d="M3 21h18M6 21v-6M11 21V8M16 21v-9M21 21V4"/></>,
-  layers:<><path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></>,
-  brain:<><path d="M12 4.5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4 6.5a3 3 0 0 0-1 5.2 3.5 3.5 0 0 0 2 5.8A3 3 0 0 0 12 19.5ZM12 4.5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 20 6.5a3 3 0 0 1 1 5.2 3.5 3.5 0 0 1-2 5.8 3 3 0 0 1-7 2M12 4.5v15"/></>,
-  box:<><path d="m21 8-9-5-9 5v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></>,
-  check:<path d="m5 12 4 4L19 6"/>,
-  arrow:<path d="M5 12h14m-6-6 6 6-6 6"/>,
-  menu:<><path d="M4 7h16M4 12h16M4 17h16"/></>,
-  close:<path d="m6 6 12 12M18 6 6 18"/>,
- };
- return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p[name]||p.check}</svg>;
-}
-function WhatsApp({children,className='button button--primary',message='Olá! Gostaria de conversar sobre uma solução industrial com a NEODO.'}){
- return <a className={className} href={'https://wa.me/'+BRAND.phone+'?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{children}</a>;
-}
-function Header(){
- const [open,setOpen]=useState(false);
- const links=[['Soluções','#solucoes'],['Aplicações','#aplicacoes'],['Resultados','#resultados'],['Processo','#processo'],['Contato','#contato']];
- return <header className="header"><div className="container header__inner">
-  <a href="#inicio" className="brand"><img src={BRAND.logo} alt="NEODO Soluções Inteligentes"/></a>
-  <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Fechar menu':'Abrir menu'}><Icon name={open?'close':'menu'}/></button>
-  <nav className={open?'nav nav--open':'nav'} aria-label="Navegação principal">{links.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
-  <WhatsApp className="button button--header">Solicitar proposta <Icon name="arrow" size={16}/></WhatsApp>
- </div></header>;
-}
-function ServiceCard({service}){
- const [open,setOpen]=useState(false);
- return <>
-  <button className="service-card" onClick={()=>setOpen(true)} aria-haspopup="dialog">
-   <span className="service-card__top"><span className="service-card__number">{service.number}</span><span className="service-card__icon"><Icon name={service.icon}/></span></span>
-   <span className="service-card__title">{service.title}</span><span className="service-card__text">{service.text}</span>
-   <span className="service-card__link">Conhecer serviços <Icon name="arrow" size={16}/></span>
-  </button>
-  {open&&<div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
-   <section className="modal" role="dialog" aria-modal="true" aria-labelledby={'modal-'+service.number}>
-    <button className="modal__close" onClick={()=>setOpen(false)} aria-label="Fechar"><Icon name="close"/></button>
-    <span className="eyebrow">NEODO INDÚSTRIA · SERVIÇOS</span><h3 id={'modal-'+service.number}>{service.title}</h3><p>{service.text}</p>
-    <ul className="check-list">{service.items.map(item=><li key={item}><Icon name="check" size={18}/>{item}</li>)}</ul>
-    <WhatsApp message={'Olá! Tenho interesse em '+service.title.toLowerCase()+'. Gostaria de solicitar uma avaliação para minha indústria.'}>Conversar sobre esta solução <Icon name="arrow" size={16}/></WhatsApp>
-   </section>
-  </div>}
- </>;
-}
-function ContactForm(){
- const [sent,setSent]=useState(false);
- function submit(e){
-  e.preventDefault();const d=new FormData(e.currentTarget);
-  const message=['Olá! Vim pelo portal NEODO Indústria.','Nome: '+d.get('name'),'Empresa: '+d.get('company'),'E-mail: '+d.get('email'),'Telefone: '+d.get('phone'),'Interesse: '+d.get('interest'),'Demanda: '+d.get('message')].join('\n');
-  window.open('https://wa.me/'+BRAND.phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');setSent(true);
- }
- return <form className="contact-form" onSubmit={submit}>
-  <div className="form-grid">
-   <label>Seu nome<input name="name" autoComplete="name" required placeholder="Nome completo"/></label>
-   <label>Empresa<input name="company" autoComplete="organization" required placeholder="Nome da empresa"/></label>
-   <label>E-mail<input name="email" type="email" autoComplete="email" required placeholder="voce@empresa.com.br"/></label>
-   <label>Telefone<input name="phone" type="tel" autoComplete="tel" required placeholder="(00) 00000-0000"/></label>
-  </div>
-  <label>Área de interesse<select name="interest" defaultValue="" required><option value="" disabled>Selecione uma opção</option>{services.map(s=><option key={s.number}>{s.title}</option>)}</select></label>
-  <label>Descreva sua necessidade<textarea name="message" rows="4" required placeholder="Conte sobre o processo, equipamento ou desafio que deseja resolver."/></label>
-  <button className="button button--primary" type="submit">Enviar solicitação pelo WhatsApp <Icon name="arrow" size={16}/></button>
-  {sent&&<p className="form-success" role="status">Sua mensagem foi preparada no WhatsApp. Conclua o envio na nova janela.</p>}
-  <small>Seus dados serão utilizados somente para responder à sua solicitação.</small>
- </form>;
-}
-function App(){
- return <div id="inicio"><Header/><main>
-  <section className="hero"><div className="hero__image" style={{backgroundImage:'linear-gradient(90deg,rgba(6,23,48,.92) 0%,rgba(6,23,48,.78) 46%,rgba(6,23,48,.15) 100%),url('+BRAND.hero+')'}}/>
-   <div className="container hero__content"><span className="eyebrow eyebrow--light">NEODO · ENGENHARIA E AUTOMAÇÃO INDUSTRIAL</span>
-    <h1>Automação e tecnologia para a sua <em>indústria.</em></h1>
-    <p>Mais produtividade, mais controle e decisões orientadas por dados. Engenharia aplicada para modernizar processos, conectar equipamentos e elevar a performance industrial.</p>
-    <div className="hero__actions"><WhatsApp>Solicitar proposta <Icon name="arrow" size={17}/></WhatsApp><a className="button button--ghost" href="#solucoes">Ver soluções industriais</a></div>
-    <div className="hero__proof"><span><Icon name="check" size={17}/> Engenharia aplicada</span><span><Icon name="check" size={17}/> Integração de sistemas</span><span><Icon name="check" size={17}/> Dados para decisões</span></div>
-   </div>
-  </section>
-  <section className="intro section"><div className="container intro__grid"><div><span className="eyebrow">TECNOLOGIA APLICADA À PRODUÇÃO</span><h2>Mais controle sobre a operação. <em>Mais inteligência para decidir.</em></h2></div><p>A NEODO combina engenharia elétrica, eletrônica, automação e programação para desenvolver soluções adequadas à realidade de cada planta. O ponto de partida é compreender o processo, os equipamentos e os resultados esperados.</p></div></section>
-  <section className="section section--soft" id="solucoes"><div className="container"><div className="section-heading"><span className="eyebrow">O QUE FAZEMOS</span><h2>Soluções para a indústria</h2><p>Da automação de máquinas à integração de dados, com foco em eficiência, segurança e confiabilidade.</p></div><div className="service-grid">{services.map(s=><ServiceCard key={s.number} service={s}/>)}</div></div></section>
-  <section className="section" id="aplicacoes"><div className="container"><div className="section-heading section-heading--left"><span className="eyebrow">APLICAÇÕES</span><h2>Engenharia aplicada à operação</h2><p>Soluções que geram resultado em diferentes contextos da indústria.</p></div><div className="application-grid">{applications.map((a,i)=><article className="application-card" key={a.title}><div className="application-card__image" style={{backgroundImage:'url('+a.image+')'}}/><div className="application-card__body"><span className="application-card__number">0{i+1}</span><h3>{a.title}</h3><p>{a.text}</p></div></article>)}</div></div></section>
-  <section className="feature-band"><div className="container feature-band__grid"><div><span className="eyebrow eyebrow--light">RESULTADOS PARA A SUA PLANTA</span><h2>Transforme dados e equipamentos em <em>vantagem operacional.</em></h2><p>Conectividade, controle e indicadores ajudam a compreender o desempenho da operação, identificar oportunidades e apoiar decisões com mais informação.</p><WhatsApp>Conversar com a NEODO <Icon name="arrow" size={16}/></WhatsApp></div><img src={BRAND.feature} alt="Linha de produção industrial com câmera de inspeção"/></div></section>
-  <section className="section section--soft" id="resultados"><div className="container"><div className="section-heading"><span className="eyebrow">COMO GERAMOS VALOR</span><h2>Mais do que automatizar</h2><p>Tecnologia, dados e engenharia aplicados para tornar a indústria mais produtiva, segura e competitiva.</p></div><div className="benefit-grid">{benefits.map((b,i)=><article className="benefit-card" key={b.title}><span className="benefit-card__icon"><Icon name={b.icon} size={28}/></span><span className="application-card__number">0{i+1}</span><h3>{b.title}</h3><p>{b.text}</p></article>)}</div></div></section>
-  <section className="section" id="processo"><div className="container"><div className="section-heading"><span className="eyebrow">NOSSO PROCESSO</span><h2>Da análise à operação</h2><p>Etapas para desenvolver uma solução compatível com a realidade da sua planta.</p></div><div className="steps-grid">{[['01','Diagnóstico','Entendemos o processo, os equipamentos, a infraestrutura e os pontos de melhoria.'],['02','Engenharia e planejamento','Definimos requisitos, arquitetura, escopo e soluções técnicas.'],['03','Desenvolvimento e implantação','Desenvolvemos, integramos e testamos a solução conforme o projeto.'],['04','Validação e acompanhamento','Verificamos o funcionamento e orientamos a equipe para a utilização.']].map(([n,t,d])=><article className="step" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
-  <section className="section faq-section"><div className="container faq-grid"><div><span className="eyebrow">DÚVIDAS FREQUENTES</span><h2>Antes de iniciar um projeto</h2><p>Algumas respostas sobre automação, modernização e integração industrial.</p></div><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></div></section>
-  <section className="contact-section" id="contato"><div className="container contact-grid"><div className="contact-copy"><span className="eyebrow eyebrow--light">FALE COM A NEODO</span><h2>Vamos identificar oportunidades para <em>a sua indústria?</em></h2><p>Conte um pouco sobre sua operação, equipamentos ou desafios. A conversa inicial ajuda a definir o melhor caminho técnico.</p><div className="contact-direct"><a href={'mailto:'+BRAND.email}>{BRAND.email}</a><WhatsApp className="text-link">Ou fale diretamente pelo WhatsApp <Icon name="arrow" size={16}/></WhatsApp></div></div><ContactForm/></div></section>
- </main><footer className="footer"><div className="container footer__inner"><img src={BRAND.logoLight} alt="NEODO Soluções Inteligentes"/><p>NEODO Indústria · Engenharia, automação e tecnologia industrial.</p><span>© {new Date().getFullYear()} NEODO. Todos os direitos reservados.</span></div></footer></div>;
-}
+const capabilities=[['CONTROLE','CLPs, IHMs e supervisórios'],['CONECTIVIDADE','IIoT e aquisição de dados'],['CONFIABILIDADE','Retrofit e monitoramento'],['SEGURANÇA','Engenharia e adequação']];
+function Icon({name,size=24}){const paths={robot:<><path d="M12 3v3M8 6h8M5 10h14v9H5zM8 14h.01M16 14h.01M9 19v2m6-2v2M3 13h2m14 0h2"/></>,gear:<><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 3-2-1a7 7 0 0 1-2 1l-.3 2h-3.4L11 17a7 7 0 0 1-2-1l-2 1-2-3 2-1a7 7 0 0 1 0-2l-2-1 2-3 2 1a7 7 0 0 1 2-1l.3-2h3.4L15 7a7 7 0 0 1 2 1l2-1 2 3-2 1a7 7 0 0 1 0 2Z"/></>,signal:<><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></>,shield:<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,chart:<><path d="M3 3v18h18M7 14l4-4 3 3 6-7"/></>,network:<><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></>,arrow:<path d="M5 12h14m-6-6 6 6-6 6"/>,check:<path d="m5 12 4 4L19 6"/>,menu:<><path d="M4 7h16M4 12h16M4 17h16"/></>,close:<path d="m6 6 12 12M18 6 6 18"/>};return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.check}</svg>}
+function WhatsApp({children,className='btn btn--yellow',message='Olá! Gostaria de conversar sobre uma solução industrial com a NEODO.'}){return <a className={className} href={'https://wa.me/'+phone+'?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{children}</a>}
+function Header(){const [open,setOpen]=useState(false);const links=[['Soluções','#solucoes'],['Aplicações','#aplicacoes'],['Método','#metodo'],['Contato','#contato']];return <header className="header"><div className="wrap header__inner"><a className="brand" href="#top"><img src={A+'logo-negativo.svg'} alt="NEODO Soluções Inteligentes"/></a><button className="menu" onClick={()=>setOpen(!open)} aria-label="Abrir menu"><Icon name={open?'close':'menu'}/></button><nav className={open?'nav nav--open':'nav'}>{links.map(([t,h])=><a key={h} href={h} onClick={()=>setOpen(false)}>{t}</a>)}</nav><WhatsApp className="btn btn--outline">Falar com engenharia <Icon name="arrow" size={16}/></WhatsApp></div></header>}
+function ContactForm(){const [sent,setSent]=useState(false);function submit(e){e.preventDefault();const d=new FormData(e.currentTarget);const msg=['Olá! Vim pelo portal NEODO Indústria.','Nome: '+d.get('nome'),'Empresa: '+d.get('empresa'),'E-mail: '+d.get('email'),'Telefone: '+d.get('telefone'),'Interesse: '+d.get('interesse'),'Mensagem: '+d.get('mensagem')].join('\n');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');setSent(true)}return <form className="form" onSubmit={submit}><div className="form__row"><label>Nome<input name="nome" required placeholder="Seu nome"/></label><label>Empresa<input name="empresa" required placeholder="Sua empresa"/></label></div><div className="form__row"><label>E-mail<input name="email" type="email" required placeholder="voce@empresa.com.br"/></label><label>Telefone<input name="telefone" required placeholder="(00) 00000-0000"/></label></div><label>Área de interesse<select name="interesse" required defaultValue=""><option value="" disabled>Selecione</option>{services.map(s=><option key={s.n}>{s.title}</option>)}</select></label><label>O que sua operação precisa?<textarea name="mensagem" rows="4" required placeholder="Descreva brevemente o desafio ou projeto."/></label><button className="btn btn--yellow" type="submit">Enviar solicitação <Icon name="arrow" size={17}/></button>{sent&&<small className="success">Mensagem preparada. Conclua o envio na janela do WhatsApp.</small>}<small>Os dados serão utilizados para responder à sua solicitação.</small></form>}
+function App(){return <div id="top" className="site"><div className="topline"><div className="wrap"><span>NEODO / ENGENHARIA INDUSTRIAL</span><span>CONTROLE · CONECTIVIDADE · CONFIABILIDADE</span></div></div><Header/><main>
+<section className="hero"><div className="hero__grid"><div className="hero__copy"><div className="eyebrow"><i/> ENGENHARIA APLICADA À INDÚSTRIA</div><h1>O próximo nível da sua operação começa <em>na engenharia.</em></h1><p>Automação, integração e inteligência operacional para transformar máquinas, processos e dados em uma operação mais conectada.</p><div className="hero__actions"><WhatsApp>Solicitar diagnóstico <Icon name="arrow" size={17}/></WhatsApp><a className="btn btn--dark" href="#solucoes">Explorar soluções <span>↓</span></a></div><div className="hero__meta"><span>01 / 06 <b>ESPECIALIDADES</b></span><span>PROJETOS PENSADOS PARA A REALIDADE DA PLANTA</span></div></div><div className="hero__visual"><img src={A+'capa-industria.jpg'} alt="Linha de produção industrial com automação e robótica"/><div className="visual-tag"><span className="pulse"></span> SISTEMAS CONECTADOS</div><div className="visual-note"><small>NEODO / 001</small><strong>Da máquina ao dado.</strong><span>Engenharia + tecnologia</span></div><div className="crosshair crosshair--one"></div><div className="crosshair crosshair--two"></div></div></div><div className="hero__rail"><span>01</span><span>02</span><span>03</span><span>04</span><div></div><small>INDÚSTRIA 4.0</small></div></section>
+<section className="capability-strip"><div className="wrap capability-strip__inner">{capabilities.map(([a,b])=><div key={a}><small>{a}</small><strong>{b}</strong></div>)}</div></section>
+<section className="section services" id="solucoes"><div className="wrap"><div className="section-head"><div><span className="eyebrow"><i/> O QUE FAZEMOS</span><h2>Engenharia para cada camada <em>da operação.</em></h2></div><p>Do controle de campo à gestão da informação: soluções dimensionadas conforme o processo, a infraestrutura e os objetivos do negócio.</p></div><div className="service-grid">{services.map(s=><article className="service" key={s.n}><div className="service__top"><span>{s.n} / 06</span><Icon name={s.icon} size={26}/></div><h3>{s.title}</h3><p>{s.intro}</p><details><summary>Ver escopo <span>+</span></summary><ul>{s.items.map(i=><li key={i}>{i}</li>)}</ul></details></article>)}</div></div></section>
+<section className="field-section" id="aplicacoes"><div className="wrap field-grid"><div className="field-image"><img src={A+'ind-linha.jpg'} alt="Linha industrial com sistema de inspeção"/><span>APLICAÇÃO / CHÃO DE FÁBRICA</span></div><div className="field-copy"><span className="eyebrow"><i/> VISÃO INTEGRADA</span><h2>Conectar ativos. Organizar dados. <em>Decidir melhor.</em></h2><p>Uma operação conectada depende de sistemas que conversem entre si. A NEODO atua na integração entre equipamentos, controle, monitoramento e informação gerencial.</p><div className="field-list">{[['01','Máquinas e sensores','Aquisição de sinais e variáveis do processo.'],['02','Controle e supervisão','Lógica, comandos e acompanhamento operacional.'],['03','Dados e gestão','Indicadores para visualizar o que acontece na planta.']].map(([n,t,d])=><div key={n}><b>{n}</b><span><strong>{t}</strong><small>{d}</small></span><Icon name="arrow" size={18}/></div>)}</div></div></div></section>
+<section className="gallery section"><div className="wrap"><div className="section-head"><div><span className="eyebrow"><i/> TECNOLOGIA EM CAMPO</span><h2>Da modernização à <em>inteligência.</em></h2></div><p>As soluções podem ser aplicadas em diferentes etapas da operação industrial, respeitando a infraestrutura e a necessidade de cada projeto.</p></div><div className="gallery-grid"><figure className="gallery-card gallery-card--wide"><img src={A+'ind-automacao.jpg'} alt="Automação de máquina industrial"/><figcaption><span>01 / AUTOMAÇÃO</span><strong>Controle de processos</strong></figcaption></figure><figure className="gallery-card"><img src={A+'ind-retrofit.jpg'} alt="Equipamento industrial para retrofit"/><figcaption><span>02 / RETROFIT</span><strong>Modernização de ativos</strong></figcaption></figure><figure className="gallery-card"><img src={A+'ind-dashboards.jpg'} alt="Painéis digitais com indicadores"/><figcaption><span>03 / DADOS</span><strong>Indicadores operacionais</strong></figcaption></figure></div></div></section>
+<section className="method section" id="metodo"><div className="wrap"><div className="section-head"><div><span className="eyebrow"><i/> COMO TRABALHAMOS</span><h2>Da análise técnica à <em>entrega.</em></h2></div><p>Um processo estruturado para reduzir incertezas, definir prioridades e validar a solução com clareza.</p></div><div className="method-grid">{[['01','Diagnóstico','Entendimento da instalação, do processo e do desafio.'],['02','Engenharia','Definição do escopo, arquitetura e requisitos técnicos.'],['03','Implantação','Desenvolvimento, integração, instalação e testes.'],['04','Validação','Verificação do funcionamento e orientação da equipe.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+<section className="faq section"><div className="wrap faq-grid"><div><span className="eyebrow"><i/> PERGUNTAS FREQUENTES</span><h2>Antes de iniciar <em>um projeto.</em></h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}<b>+</b></summary><p>{a}</p></details>)}</div></div></section>
+<section className="contact" id="contato"><div className="wrap contact-grid"><div className="contact-copy"><span className="eyebrow"><i/> PRÓXIMO PASSO</span><h2>Vamos conversar sobre a sua <em>operação?</em></h2><p>Compartilhe o desafio técnico, o equipamento ou o processo que deseja melhorar. Nossa equipe pode ajudar a estruturar o próximo passo.</p><a href={'mailto:'+email}>{email}</a><WhatsApp className="btn btn--outline">WhatsApp da NEODO <Icon name="arrow" size={16}/></WhatsApp></div><ContactForm/></div></section>
+</main><footer className="footer"><div className="wrap footer__inner"><img src={A+'logo-negativo.svg'} alt="NEODO"/><span>NEODO INDÚSTRIA · SOLUÇÕES INTELIGENTES</span><a href="#top">Voltar ao início ↑</a></div></footer></div>}
 createRoot(document.getElementById('root')).render(<App/>);
